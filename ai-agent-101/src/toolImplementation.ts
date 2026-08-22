@@ -1,5 +1,6 @@
-import z from "zod";
+import z from "zod/v3";
 import fs from "fs";
+import { zodToJsonSchema } from "zod-to-json-schema";
 
 const readFileSchema = z.object({ path: z.string() });
 const listFilesSchema = z.object({ dir: z.string() });
@@ -7,6 +8,16 @@ const httpRequestSchema = z.object({
   url: z.string().url(),
   method: z.enum(["GET", "POST", "PUT", "DELETE"]),
 });
+export const finalAnswerSchema = z.object({
+  status: z.enum(["success", "failure"]),
+  summary: z.string(),
+  stepsTaken: z.array(z.string()),
+});
+
+export const finalAnswerJsonSchema = zodToJsonSchema(
+  finalAnswerSchema,
+  "finalAnswer",
+);
 
 export const toolImplementations: Record<
   string,
